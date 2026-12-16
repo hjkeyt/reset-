@@ -46,11 +46,20 @@ TARIFFS: dict[str, Tariff] = {
     "express": Tariff("express", 250, 25, 14),
     "economy": Tariff("economy", 60, 10, 5),
     "international": Tariff(
-        "international", 1500, 90, 3,
-        max_weight=None, long_distance_surcharge=False,
+        "international",
+        1500,
+        90,
+        3,
+        max_weight=None,
+        long_distance_surcharge=False,
     ),
     "same_day": Tariff(
-        "same_day", 400, 30, 20, max_distance=50, long_distance_surcharge=False,
+        "same_day",
+        400,
+        30,
+        20,
+        max_distance=50,
+        long_distance_surcharge=False,
     ),
 }
 

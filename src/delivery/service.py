@@ -17,8 +17,13 @@ class OrderService:
         return list(self._orders)
 
     def create_order(
-        self, name: str, weight: float, distance: float, tariff_name: str,
-        promo: str, insured: bool,
+        self,
+        name: str,
+        weight: float,
+        distance: float,
+        tariff_name: str,
+        promo: str,
+        insured: bool,
     ) -> Order:
         tariff = get_tariff(tariff_name)
         cost = calculate_cost(tariff, weight, distance, promo, insured)
