@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+# Git pre-commit hook: блокирует коммит при ошибках линтера, форматирования или тестов.
+set -u
+cd "$(git rev-parse --show-toplevel)" || exit 1
+
+echo "[pre-commit] ruff check ."
+ruff check . || { echo "✖ ruff check: исправьте замечания"; exit 1; }
+
+echo "[pre-commit] ruff format --check ."
+ruff format --check . || { echo "✖ форматирование: запустите 'ruff format .'"; exit 1; }
+
+echo "[pre-commit] pytest"
+python -m pytest -q || { echo "✖ тесты упали"; exit 1; }
+
+echo "[pre-commit] OK"
