@@ -5,6 +5,7 @@
 Во время рефакторинга эти тесты гарантируют, что поведение не изменилось.
 """
 
+import os
 import subprocess
 import sys
 from pathlib import Path
@@ -13,7 +14,8 @@ import pytest
 
 ROOT = Path(__file__).resolve().parent.parent
 GOLDEN = Path(__file__).resolve().parent / "golden"
-CLI_CMD = [sys.executable, str(ROOT / "legacy_delivery.py")]
+CLI_CMD = [sys.executable, "-m", "delivery"]
+SRC = str(ROOT / "src")
 SCENARIOS = sorted(p.stem for p in GOLDEN.glob("*.in"))
 
 
@@ -25,6 +27,7 @@ def run_cli(stdin_text, cwd):
         text=True,
         encoding="utf-8",
         cwd=cwd,
+        env={**os.environ, "PYTHONPATH": SRC},
         check=False,
     )
     return result.stdout
